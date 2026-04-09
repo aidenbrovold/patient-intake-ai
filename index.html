@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Patient Intake Agent — Better Patient Experience, Less Receptionist Load</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--teal:#0d9488;--teal-dark:#0f766e;--teal-light:#5eead4;--teal-bg:#f0fdfa;--white:#ffffff;--gray:#f8fafb;--text:#1e293b;--text-light:#64748b;--border:#e2e8f0}
+body{font-family:'DM Sans',sans-serif;color:var(--text);line-height:1.6}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+nav{background:var(--white);padding:16px 0;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border)}
+nav .container{display:flex;justify-content:space-between;align-items:center}
+nav .logo{color:var(--teal);font-size:1.3rem;font-weight:700}
+nav a.cta-sm{background:var(--teal);color:var(--white);padding:10px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem;transition:background .2s}
+nav a.cta-sm:hover{background:var(--teal-dark)}
+
+/* HERO */
+.hero{background:linear-gradient(170deg,var(--teal-bg) 0%,var(--white) 60%);padding:100px 0 80px;text-align:center}
+.hero h1{font-size:3rem;color:var(--text);margin-bottom:18px;line-height:1.15;font-weight:700}
+.hero h1 span{color:var(--teal)}
+.hero p{font-size:1.15rem;color:var(--text-light);max-width:620px;margin:0 auto 36px}
+.hero .cta{display:inline-block;background:var(--teal);color:var(--white);padding:16px 40px;border-radius:10px;font-weight:700;font-size:1.1rem;text-decoration:none;transition:transform .2s,background .2s}
+.hero .cta:hover{background:var(--teal-dark);transform:translateY(-2px)}
+.trust-bar{display:flex;gap:32px;justify-content:center;margin-top:40px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:8px;color:var(--text-light);font-size:.9rem}
+.trust-item .check{color:var(--teal);font-size:1.1rem}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:60px 0;text-align:center}
+.stat-card{background:var(--teal-bg);border-radius:12px;padding:28px 16px}
+.stat-num{font-size:2.2rem;font-weight:700;color:var(--teal)}
+.stat-label{color:var(--text-light);font-size:.9rem;margin-top:4px}
+
+/* FEATURES */
+.features{padding:80px 0;background:var(--white)}
+.features h2{text-align:center;font-size:2.2rem;color:var(--text);margin-bottom:14px}
+.features>p{text-align:center;color:var(--text-light);max-width:540px;margin:0 auto 50px}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.feat-card{background:var(--gray);border-radius:14px;padding:32px 24px;border:1px solid var(--border);transition:border-color .2s,transform .2s}
+.feat-card:hover{border-color:var(--teal);transform:translateY(-3px)}
+.feat-icon{width:44px;height:44px;background:var(--teal-bg);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:14px}
+.feat-card h3{font-size:1.1rem;color:var(--text);margin-bottom:8px;font-weight:600}
+.feat-card p{color:var(--text-light);font-size:.93rem}
+
+/* USE CASES */
+.usecases{padding:80px 0;background:var(--teal-bg);text-align:center}
+.usecases h2{font-size:2.2rem;color:var(--text);margin-bottom:40px}
+.uc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.uc-card{background:var(--white);border-radius:12px;padding:28px 20px;box-shadow:0 2px 8px rgba(0,0,0,.04);transition:transform .2s}
+.uc-card:hover{transform:translateY(-3px)}
+.uc-card .uc-icon{font-size:2.2rem;margin-bottom:10px}
+.uc-card h3{font-size:1rem;color:var(--text);font-weight:600;margin-bottom:4px}
+.uc-card p{color:var(--text-light);font-size:.85rem}
+
+/* HOW IT WORKS */
+.how{padding:80px 0;text-align:center}
+.how h2{font-size:2.2rem;color:var(--text);margin-bottom:50px}
+.how-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:36px}
+.step-num{width:48px;height:48px;border-radius:50%;background:var(--teal);color:var(--white);font-weight:700;font-size:1.2rem;display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px}
+.step h3{font-size:1.05rem;color:var(--text);margin-bottom:8px;font-weight:600}
+.step p{color:var(--text-light);font-size:.9rem}
+
+/* CTA SECTION */
+.cta-section{background:linear-gradient(170deg,var(--teal-dark) 0%,var(--teal) 100%);color:var(--white);padding:80px 0;text-align:center}
+.cta-section h2{font-size:2.4rem;margin-bottom:14px;font-weight:700}
+.cta-section p{color:rgba(255,255,255,.8);margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto}
+.cta-section .cta{display:inline-block;background:var(--white);color:var(--teal-dark);padding:16px 44px;border-radius:10px;font-weight:700;font-size:1.1rem;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.cta-section .cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.15)}
+
+/* FOOTER */
+footer{background:var(--text);color:rgba(255,255,255,.5);text-align:center;padding:32px 0;font-size:.85rem}
+
+@media(max-width:768px){
+  .hero h1{font-size:2rem}
+  .stats{grid-template-columns:1fr}
+  .hero{padding:60px 0 50px}
+  .trust-bar{gap:16px}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="container">
+  <div class="logo">🏥 PatientIntake AI</div>
+  <a href="#demo" class="cta-sm">See It In Action</a>
+</div></nav>
+
+<section class="hero"><div class="container">
+  <h1>Better Patient Experience.<br><span>Less Receptionist Load.</span></h1>
+  <p>AI-powered phone agent that handles appointment scheduling, insurance verification, and patient intake — 24/7, with zero hold time.</p>
+  <a href="#demo" class="cta">See It In Action</a>
+  <div class="trust-bar">
+    <div class="trust-item"><span class="check">✓</span> HIPAA Compliant</div>
+    <div class="trust-item"><span class="check">✓</span> EHR Integration</div>
+    <div class="trust-item"><span class="check">✓</span> 24/7 Availability</div>
+    <div class="trust-item"><span class="check">✓</span> Multi-Language</div>
+  </div>
+</div></section>
+
+<div class="container">
+<section class="stats">
+  <div class="stat-card"><div class="stat-num">53%</div><div class="stat-label">of patients switch providers over poor phone experience</div></div>
+  <div class="stat-card"><div class="stat-num">24/7</div><div class="stat-label">scheduling without adding front desk staff</div></div>
+  <div class="stat-card"><div class="stat-num">40%</div><div class="stat-label">reduction in no-shows with automated reminders</div></div>
+</section>
+</div>
+
+<section class="features"><div class="container">
+  <h2>Your Front Desk, Supercharged</h2>
+  <p>Reduce hold times, eliminate phone tag, and let your staff focus on patients — not paperwork.</p>
+  <div class="feat-grid">
+    <div class="feat-card"><div class="feat-icon">📅</div><h3>24/7 Appointment Booking</h3><p>Patients book, reschedule, or cancel appointments any time — nights, weekends, holidays. Syncs with your EHR in real time.</p></div>
+    <div class="feat-card"><div class="feat-icon">🛡️</div><h3>Insurance Verification</h3><p>AI checks coverage, copay, and eligibility before the visit — so there are no surprises at check-in.</p></div>
+    <div class="feat-card"><div class="feat-icon">📋</div><h3>Intake Form Completion</h3><p>Collects medical history, medications, allergies, and consent over the phone — pre-populates your EHR.</p></div>
+    <div class="feat-card"><div class="feat-icon">💊</div><h3>Prescription Refill Requests</h3><p>Patients call in refill requests that route directly to the provider for approval. No hold time, no phone tag.</p></div>
+    <div class="feat-card"><div class="feat-icon">🔔</div><h3>Appointment Reminders</h3><p>Automated calls and texts reduce no-shows by up to 40%. Patients confirm, cancel, or reschedule in seconds.</p></div>
+    <div class="feat-card"><div class="feat-icon">🌐</div><h3>Multi-Language Support</h3><p>Serve your entire patient population. AI handles calls in English, Spanish, and more — naturally.</p></div>
+  </div>
+</div></section>
+
+<section class="usecases"><div class="container">
+  <h2>Works Across Specialties</h2>
+  <div class="uc-grid">
+    <div class="uc-card"><div class="uc-icon">🩺</div><h3>General Practice</h3><p>Routine scheduling, sick visits, and annual physicals.</p></div>
+    <div class="uc-card"><div class="uc-icon">🦷</div><h3>Dental</h3><p>Cleanings, emergency visits, and treatment follow-ups.</p></div>
+    <div class="uc-card"><div class="uc-icon">🏥</div><h3>Specialty Clinics</h3><p>Referral intake, prior auth, and complex scheduling.</p></div>
+    <div class="uc-card"><div class="uc-icon">🏋️</div><h3>Physical Therapy</h3><p>Multi-visit scheduling, insurance checks, and progress tracking.</p></div>
+  </div>
+</div></section>
+
+<section class="how"><div class="container">
+  <h2>How It Works</h2>
+  <div class="how-steps">
+    <div class="step"><div class="step-num">1</div><h3>Connect Your Line</h3><p>Forward your office phone or add a dedicated patient line. Setup takes under an hour.</p></div>
+    <div class="step"><div class="step-num">2</div><h3>AI Handles Calls</h3><p>Patients call in and get instant help — scheduling, intake, refills, insurance — no hold time.</p></div>
+    <div class="step"><div class="step-num">3</div><h3>Staff Focuses on Care</h3><p>Your front desk handles in-office patients. Everything else is covered.</p></div>
+  </div>
+</div></section>
+
+<section class="cta-section" id="demo"><div class="container">
+  <h2>Your Patients Deserve Better Than Hold Music</h2>
+  <p>See how AI intake is helping practices reduce no-shows, cut hold times, and improve patient satisfaction.</p>
+  <a href="mailto:hello@example.com?subject=Patient%20Intake%20AI%20Demo%20Request" class="cta">See It In Action</a>
+</div></section>
+
+<footer><div class="container">&copy; 2026 PatientIntake AI. All rights reserved.</div></footer>
+
+</body>
+</html>
